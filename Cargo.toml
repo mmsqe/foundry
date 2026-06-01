@@ -538,6 +538,22 @@ snapbox = { version = "0.6", features = ["json", "regex", "term-svg"] }
 idna_adapter = "=1.1.0"
 
 [patch.crates-io]
+## revm — patched to mmsqe/revm @ b09d4cec (revm 40.0.3 + EIP-7990 RUNCODE).
+## All revm-* crates are redirected so foundry, alloy-evm and revm-inspectors
+## unify on the same patched revm in the dependency graph. op-revm needs no
+## change: it never constructs CallInputs and inherits RUNCODE from revm's table.
+revm = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-bytecode = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-context = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-context-interface = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-database = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-database-interface = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-handler = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-inspector = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-interpreter = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-precompile = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-primitives = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
+revm-state = { git = "https://github.com/mmsqe/revm", rev = "1e082626184c0b3648e3873fccd6226d4281bd6b" }
 ## alloy-core
 # alloy-dyn-abi = { path = "../../alloy-rs/core/crates/dyn-abi" }
 # alloy-json-abi = { path = "../../alloy-rs/core/crates/json-abi" }
